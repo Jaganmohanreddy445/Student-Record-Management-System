@@ -1,0 +1,125 @@
+#include <stdio.h>
+#include <string.h>
+#define MAX 100
+
+typedef struct {
+int roll;
+char name[50];
+float marks;
+} Student;
+
+Student s[MAX];
+int n = 0;
+
+void swap(Student *a, Student *b) {
+Student temp = *a;
+*a = *b;
+*b = temp;
+}
+void display() {
+printf("\nRoll\tName\tMarks\n");
+for (int i = 0; i < n; i++)
+printf("%d\t%s\t%.2f\n", s[i].roll, s[i].name, s[i].marks);
+}
+
+void addStudent() {
+if (n >= MAX) { printf("Record full!\n"); return; }
+printf("Enter Roll: "); scanf("%d", &s[n].roll);
+printf("Enter Name: "); scanf("%s", s[n].name);
+printf("Enter Marks: "); scanf("%f", &s[n].marks);
+n++;
+}
+void deleteStudent() {
+int roll; printf("Enter Roll to delete: "); scanf("%d", &roll);
+int i;
+for (i = 0; i < n; i++) if (s[i].roll == roll) break;
+if (i == n) { printf("Not found!\n"); return; }
+for (; i < n - 1; i++) s[i] = s[i + 1];
+n--; printf("Deleted!\n");
+}
+void updateStudent() {
+int roll; printf("Enter Roll to update: "); scanf("%d", &roll);
+for (int i = 0; i < n; i++) {
+if (s[i].roll == roll) {
+printf("New Name: "); scanf("%s", s[i].name);
+printf("New Marks: "); scanf("%f", &s[i].marks);
+printf("Updated!\n"); return;
+}
+}
+printf("Not found!\n");
+}
+
+void linearSearch() {
+int roll; printf("Enter Roll to search: "); scanf("%d", &roll);
+for (int i = 0; i < n; i++)
+if (s[i].roll == roll) {
+printf("Found: %d %s %.2f\n", s[i].roll, s[i].name, s[i].marks);
+return;
+}
+printf("Not found!\n");
+}
+void binarySearch() {
+int roll; printf("Enter Roll to search: "); scanf("%d", &roll);
+int l = 0, h = n - 1;
+while (l <= h) {
+int m = (l + h) / 2;
+if (s[m].roll == roll) {
+printf("Found: %d %s %.2f\n", s[m].roll, s[m].name, s[m].marks);
+return;
+}
+if (s[m].roll < roll) l = m + 1; else h = m - 1;
+}
+printf("Not found!\n");
+}
+
+void bubbleSort() {
+for (int i = 0; i < n - 1; i++)
+for (int j = 0; j < n - i - 1; j++)
+if (s[j].roll > s[j + 1].roll) swap(&s[j], &s[j + 1]);
+printf("Sorted by Roll (Bubble).\n");
+}
+void selectionSort() {
+for (int i = 0; i < n - 1; i++) {
+int min = i;
+for (int j = i + 1; j < n; j++)
+if (s[j].roll < s[min].roll) min = j;
+swap(&s[i], &s[min]);
+}
+printf("Sorted by Roll (Selection).\n");
+}
+void insertionSort() {
+for (int i = 1; i < n; i++) {
+Student key = s[i]; int j = i - 1;
+while (j >= 0 && s[j].roll > key.roll) {
+s[j + 1] = s[j]; j--;
+}
+s[j + 1] = key;
+}
+printf("Sorted by Roll (Insertion).\n");
+}
+
+int main() {
+int ch;
+do {
+printf("\n--- Student Record Management ---\n");
+printf("1. Add Student\n2. Delete Student\n3. Update Student\n4. Display\n");
+printf("5. Linear Search\n6. Binary Search\n");
+printf("7. Bubble Sort\n8. Selection Sort\n9. Insertion Sort\n0. Exit\n");
+printf("Enter choice: "); scanf("%d", &ch);
+
+    switch (ch) {
+        case 1: addStudent(); break;
+        case 2: deleteStudent(); break;
+        case 3: updateStudent(); break;
+        case 4: display(); break;
+        case 5: linearSearch(); break;
+        case 6: binarySearch(); break;
+        case 7: bubbleSort(); break;
+        case 8: selectionSort(); break;
+        case 9: insertionSort(); break;
+        case 0: printf("Exiting...\n"); break;
+        default: printf("Invalid!\n");
+    }
+} while (ch != 0);
+return 0;
+}
